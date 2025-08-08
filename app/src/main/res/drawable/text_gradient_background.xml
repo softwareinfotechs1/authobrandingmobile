@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- The gradient colors from your Flutter example -->
+    <gradient
+        android:startColor="#FFA726"
+        android:endColor="#FF5722"
+        android:angle="0"
+        android:type="linear" />
+    <!-- Rounded corners to make it look like a badge -->
+    <corners android:radius="16dp" />
+</shape>
