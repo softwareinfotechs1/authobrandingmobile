@@ -45,7 +45,8 @@ public class RegisterActivity extends AppCompatActivity {
         String phone = binding.etPhone.getText().toString().trim();
         String password = binding.etPassword.getText().toString().trim();
         String confirmPassword = binding.etConfirmPassword.getText().toString().trim();
-        
+        String business = binding.etBusiness.getText().toString().trim();
+        String address = binding.etAddress.getText().toString().trim();
         // Validate input
         if (name.isEmpty()) {
             binding.etName.setError("Name is required");
@@ -81,10 +82,20 @@ public class RegisterActivity extends AppCompatActivity {
             binding.etConfirmPassword.setError("Passwords do not match");
             return;
         }
+
+        if (business.isEmpty()) {
+            binding.etBusiness.setError("Business name is required");
+            return;
+        }
+
+        if (address.isEmpty()) {
+            binding.etAddress.setError("Address is required");
+            return;
+        }
         
         showLoading(true);
         
-        RegisterRequest registerRequest = new RegisterRequest(name, email, password, confirmPassword, phone);
+        RegisterRequest registerRequest = new RegisterRequest(name, email, password, confirmPassword, phone,business, address);
         apiService.register(registerRequest).enqueue(new Callback<ApiResponse<User>>() {
             @Override
             public void onResponse(Call<ApiResponse<User>> call, Response<ApiResponse<User>> response) {
@@ -112,7 +123,7 @@ public class RegisterActivity extends AppCompatActivity {
     }
     
     private void handleRegisterSuccess() {
-        Toast.makeText(this, "Registration successful! Please login.", Toast.LENGTH_LONG).show();
+        Toast.makeText(this, "Registration successful! Please contact admin to verify your account and subscription.", Toast.LENGTH_LONG).show();
         finish();
     }
     

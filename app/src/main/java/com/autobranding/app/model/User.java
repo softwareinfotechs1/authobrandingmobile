@@ -15,6 +15,12 @@ public class User {
     
     @SerializedName("phone")
     private String phone;
+
+    @SerializedName("business")
+    private String business;
+
+    @SerializedName("address")
+    private String address;
     
     @SerializedName("created_at")
     private String createdAt;
@@ -61,6 +67,22 @@ public class User {
     
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getBusiness() {
+        return business;
+    }
+
+    public void setBusiness(String business) {
+        this.business = business;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
     }
     
     public String getCreatedAt() {

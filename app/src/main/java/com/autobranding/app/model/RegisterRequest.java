@@ -18,13 +18,21 @@ public class RegisterRequest {
     
     @SerializedName("phone")
     private String phone;
+
+    @SerializedName("business")
+    private String business;
+
+    @SerializedName("address")
+    private String address;
     
-    public RegisterRequest(String name, String email, String password, String passwordConfirmation, String phone) {
+    public RegisterRequest(String name, String email, String password, String passwordConfirmation, String phone, String business, String address) {
         this.name = name;
         this.email = email;
         this.password = password;
         this.passwordConfirmation = passwordConfirmation;
         this.phone = phone;
+        this.business = business;
+        this.address = address;
     }
     
     // Getters and Setters
@@ -66,5 +74,21 @@ public class RegisterRequest {
     
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getBusiness() {
+        return business;
+    }
+
+    public void setBusiness(String business) {
+        this.business = business;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
     }
 } 
